@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Guía de Construcción - Bote Inteligente R.E.CO-Z</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #0f172a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        section {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 900px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0f172a;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        .qr {
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            font-size: 14px;
+            color: #444;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Guía de Construcción</h1>
+    <h2>Bote Inteligente R.E.CO-Z</h2>
+    <p>Sistema automatizado de gestión de residuos</p>
+</header>
+
+<section>
+    <h2>Descripción del Proyecto</h2>
+    <p>
+        Esta guía detalla el proceso de creación de un sistema de gestión de residuos
+        automatizado utilizando tecnología de código abierto. El proyecto permite
+        identificar residuos orgánicos e inorgánicos mediante sensores y controlarlos
+        con un microcontrolador Arduino.
+    </p>
+</section>
+
+<section>
+    <h2>Fase 1: Preparación y Alistamiento</h2>
+    <ul>
+        <li>Verificar el estado del Arduino Uno R3.</li>
+        <li>Revisar que los sensores HC-SR04 y YL-69 estén limpios.</li>
+        <li>Comprobar que los cables jumper no tengan dobleces internos.</li>
+        <li>Formatear la tarjeta MicroSD en FAT32.</li>
+        <li>Guardar los audios en una carpeta llamada <strong>mp3</strong> con nombres del 0001.mp3 al 0005.mp3.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Fase 2: Ensamblaje del Circuito Electrónico</h2>
+    <ul>
+        <li>Uso de una protoboard de 400 puntos.</li>
+        <li>Sensor ultrasónico HC-SR04 conectado a pines 6 (Trig) y 7 (Echo).</li>
+        <li>Sensor de humedad YL-69 conectado al pin analógico A0.</li>
+        <li>DFPlayer Mini conectado a los pines 2 y 8 con resistencia de 1kΩ.</li>
+        <li>Servomotor SG90 conectado al pin digital 4.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Fase 3: Lógica de Programación</h2>
+    <ul>
+        <li>Código escrito en C++ mediante Arduino IDE.</li>
+        <li>Estado de reposo con tapa cerrada.</li>
+        <li>Activación al detectar objetos a menos de 15 cm.</li>
+        <li>Uso de <code>detach()</code> del servo antes de reproducir audio.</li>
+        <li>Promedio de lecturas de humedad durante 10 segundos para estabilidad.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Fase 4: Integración Mecánica y Diseño</h2>
+    <ul>
+        <li>Servo fijado en la parte superior trasera del bote.</li>
+        <li>Sensor de humedad accesible sobre la tapa.</li>
+        <li>Arduino y protoboard protegidos en caja plástica.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Fase 5: Calibración Final y Encendido</h2>
+    <ul>
+        <li>Lectura inicial de humedad ambiental.</li>
+        <li>Ángulos programados: 10° (orgánico) y 160° (inorgánico).</li>
+        <li>Alimentación externa de 5V.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Materiales Utilizados</h2>
+    <ul>
+        <li>Arduino Uno R3 – $150</li>
+        <li>Protoboard 400 puntos – $60</li>
+        <li>DFPlayer Mini – $70</li>
+        <li>Bocina 3W 8Ω – $65</li>
+        <li>Sensor de Humedad YL-69 – $90</li>
+        <li>Sensor Ultrasónico HC-SR04 – $50</li>
+        <li>Servomotor SG90 – $70</li>
+        <li>Cables Jumper – $70</li>
+        <li>Resistencias 1kΩ – $20</li>
+    </ul>
+    <p><strong>Inversión total:</strong> $645</p>
+</section>
+
+<section>
+    <h2>Software Utilizado: Arduino IDE</h2>
+    <ul>
+        <li>Editor de código basado en C/C++.</li>
+        <li>Compilador para generar código de máquina.</li>
+        <li>Herramienta de carga vía USB.</li>
+        <li>Monitor serie para depuración.</li>
+        <li>Gestor de bibliotecas.</li>
+    </ul>
+</section>
+
+<section class="qr">
+    <h2>Código QR del Proyecto</h2>
+    <p>Escanea el código para acceder a esta guía.</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Bote%20Inteligente%20RECO-Z%20HTML" alt="Código QR">
+</section>
+
+<footer>
+    Proyecto educativo | Nivel Preparatoria | Bote Inteligente R.E.CO-Z
+</footer>
+
+</body>
+</html>
